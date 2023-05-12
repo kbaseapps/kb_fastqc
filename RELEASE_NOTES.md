@@ -1,3 +1,7 @@
+### Version 1.2.2
+- Update FastQC To fastqc_v0.12.1 (Released March 1, 2023)
+- Main Bugfix: # Add an option to make the JVM exit cleanly if it hits an out of memory error rather than hanging.
+
 ### Version 1.2.1
 - attempting to fix OutOfMemory issue by using 6 threads to process files simultaneously (each thread will be allocated 250MB of memory)
 - TODO: 
