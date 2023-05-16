@@ -1,7 +1,7 @@
 #
 # define display information
 #
-name: Assess Read Quality with FastQC - v0.11.9
+name: Assess Read Quality with FastQC - v0.12.1
 
 tooltip: |
     A quality control application for high throughput sequence data.
