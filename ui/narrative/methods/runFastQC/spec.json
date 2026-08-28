@@ -1,5 +1,5 @@
 {
-    "ver": "1.2.1",
+    "ver": "1.2.3",
     "authors": [
         "seaver"
     ],
@@ -18,7 +18,7 @@
             "default_values": [ "" ],
             "field_type": "text",
             "text_options": {
-	        "valid_ws_types": ["KBaseFile.PairedEndLibrary", "KBaseAssembly.PairedEndLibrary", "KBaseAssembly.SingleEndLibrary", "KBaseFile.SingleEndLibrary", "KBaseRNASeq.RNASeqSampleSet"]
+	        "valid_ws_types": ["KBaseFile.PairedEndLibrary", "KBaseAssembly.PairedEndLibrary", "KBaseAssembly.SingleEndLibrary", "KBaseFile.SingleEndLibrary", "KBaseRNASeq.RNASeqSampleSet", "KBaseSets.ReadsSet"]
             }
         }
     ],

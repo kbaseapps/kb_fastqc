@@ -27,7 +27,7 @@ class kb_fastqc:
     # state. A method could easily clobber the state set by another while
     # the latter method is running.
     ######################################### noqa
-    VERSION = "1.2.0"
+    VERSION = "1.2.3"
     GIT_URL = "https://github.com/kbaseapps/kb_fastqc"
     GIT_COMMIT_HASH = "b7ea7b38246ac731faa2c89ea9193b662bcaf5cf"
 
@@ -157,6 +157,14 @@ class kb_fastqc:
                         download_read_params['read_libraries'].append(library['info'][6]+"/"+sample_id)
                     else:
                         download_read_params['read_libraries'].append(library['info'][7]+"/"+sample_id)
+        elif("ReadsSet" in library['info'][2]):
+            for item in library['data']['items']:
+                download_read_params['read_libraries'].append(item['ref'])
+
+        if(not download_read_params['read_libraries']):
+            raise ValueError('Unsupported input type (' + library['info'][2] +
+                             '); expected a single/paired read library, ' +
+                             'KBaseRNASeq.RNASeqSampleSet, or KBaseSets.ReadsSet.')
 
         ru = ReadsUtils(os.environ['SDK_CALLBACK_URL'])
         ret = ru.download_reads(download_read_params)

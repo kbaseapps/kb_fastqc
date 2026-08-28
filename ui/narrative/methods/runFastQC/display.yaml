@@ -31,9 +31,9 @@ suggestions:
 parameters :
     input_file_ref :
         ui-name : |
-            Read Library/RNA-seq Sample Set
+            Read Library/RNA-seq Sample Set/Reads Set
         short-hint : |
-            Select the Read Library or RNA-seq Sample Set to run quality control on.
+            Select the Read Library, RNA-seq Sample Set, or Reads Set to run quality control on.
 
 description : |
 

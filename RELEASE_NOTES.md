@@ -1,3 +1,6 @@
+### Version 1.2.3
+- runFastQC now accepts `KBaseSets.ReadsSet` inputs (handled the same way as `KBaseRNASeq.RNASeqSampleSet`)
+
 ### Version 1.2.2
 - Update FastQC To fastqc_v0.12.1 (Released March 1, 2023)
 - Main Bugfix: # Add an option to make the JVM exit cleanly if it hits an out of memory error rather than hanging.

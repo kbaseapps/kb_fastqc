@@ -111,4 +111,42 @@ class kb_fastqcTest(unittest.TestCase):
         self.assertIn('objects_created', report)
         self.assertIn('text_message', report)
 
+    def test_fastqc_app_readsset(self):
+        # create ws, load two read libraries, and bundle them into a ReadsSet
+        wsName = self.getWsName()
+        ru = ReadsUtils(os.environ['SDK_CALLBACK_URL'])
+        ref1 = ru.upload_reads({'fwd_file': self.small_fq_test_file2,
+                                'sequencing_tech': 'tech1',
+                                'wsname': wsName,
+                                'name': 'set_reads1',
+                                'interleaved': 1
+                                })['obj_ref']
+        ref2 = ru.upload_reads({'fwd_file': self.local_fq_test_file1,
+                                'sequencing_tech': 'tech1',
+                                'wsname': wsName,
+                                'name': 'set_reads2'
+                                })['obj_ref']
+
+        set_ref = self.getWsClient().save_objects({
+            'workspace': wsName,
+            'objects': [{
+                'type': 'KBaseSets.ReadsSet',
+                'name': 'readsset1',
+                'data': {
+                    'description': 'test reads set',
+                    'items': [{'ref': ref1}, {'ref': ref2}]
+                }
+            }]
+        })[0]
+        set_ref = '{}/{}/{}'.format(set_ref[6], set_ref[0], set_ref[4])
+
+        input_params = {'input_ws': wsName, 'input_file_ref': set_ref}
+        output = self.getImpl().runFastQC(self.getContext(), input_params)[0]
+        self.assertIn('report_name', output)
+        self.assertIn('report_ref', output)
+
+        report = self.getWsClient().get_objects2({'objects': [{'ref': output['report_ref']}]})['data'][0]['data']
+        self.assertIn('file_links', report)
+        self.assertIn('html_links', report)
+
 
